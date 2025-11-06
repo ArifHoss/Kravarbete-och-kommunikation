@@ -597,6 +597,32 @@
         .download-btn:active {
             transform: translateY(0);
         }
+
+        /* Footer styles */
+        footer {
+            background: var(--bg-alt);
+            border-top: 2px solid var(--border);
+            padding: 30px 20px;
+            margin-top: 50px;
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        footer .copyright {
+            color: var(--text);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        footer .purpose {
+            color: var(--text-light);
+            font-style: italic;
+        }
     </style>
 </head>
 <body>
@@ -1802,5 +1828,10 @@
         // Set initial active state
         updateActiveNavLink();
     </script>
+
+    <footer>
+        <p class="copyright">© 2025 Arif Hossain</p>
+        <p class="purpose">Detta material är endast avsett för utbildningssyfte</p>
+    </footer>
 </body>
 </html>
