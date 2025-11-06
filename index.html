@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kravarbete & Kommunikation - Studieguide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #64748b;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --accent: #f1f5f9;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #94a3b8;
+            --bg: #0f172a;
+            --bg-alt: #1e293b;
+            --text: #f1f5f9;
+            --text-light: #cbd5e1;
+            --border: #334155;
+            --accent: #1e293b;
+            --shadow: rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            transition: background 0.3s, color 0.3s;
+            padding-top: 100px; /* Space for fixed navbar */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: var(--bg-alt);
+            border-bottom: 2px solid var(--border);
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .theme-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-content {
+            width: 100%;
+            padding: 0;
+        }
+
+        .nav h2 {
+            display: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 18px;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            position: relative;
+            display: inline-block;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            left: 18px;
+            right: 18px;
+            height: 2px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transition: transform 0.2s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.08);
+        }
+
+        .nav-links a:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nav-links a:active {
+            transform: translateY(1px);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(37, 99, 235, 0.12);
+        }
+
+        .nav-links a.active::before {
+            transform: scaleX(1);
+        }
+
+        [data-theme="dark"] .nav-links a:hover {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        [data-theme="dark"] .nav-links a.active {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            background: var(--bg-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .section h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section h3 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .section h4 {
+            color: var(--text);
+            font-size: 1.1rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .collapsible::after {
+            content: '▼';
+            transition: transform 0.3s;
+            color: var(--primary);
+        }
+
+        .collapsible.active::after {
+            transform: rotate(180deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .collapsible-content.active {
+            max-height: 5000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .flashcard {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            min-height: 80px;
+        }
+
+        .flashcard:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 8px var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .flashcard.flipped {
+            border-color: var(--primary);
+        }
+
+        .flashcard-question {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .flashcard-answer {
+            color: var(--text);
+            display: none;
+        }
+
+        .flashcard.flipped .flashcard-answer {
+            display: block;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .flashcard.flipped .flashcard-question {
+            margin-bottom: 15px;
+        }
+
+        .practice-question {
+            background: var(--bg);
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .practice-question strong {
+            color: var(--primary);
+        }
+
+        .answer {
+            background: var(--accent);
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 4px;
+            border-left: 4px solid #10b981;
+            display: none;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .toggle-answer {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .toggle-answer:hover {
+            background: #059669;
+        }
+
+        .key-concept {
+            background: var(--bg);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .key-concept strong {
+            color: var(--primary);
+        }
+
+        .matrix-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .matrix-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .matrix-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        [data-theme="dark"] .highlight {
+            background: #78350f;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px; /* More space for mobile navbar */
+            }
+
+            .header-top {
+                padding: 12px 0;
+            }
+
+            h1 {
+                font-size: 1.4rem;
+            }
+
+            .theme-toggle {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .nav-links {
+                gap: 2px;
+                padding: 10px 0;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-links a {
+                padding: 8px 14px;
+                font-size: 13px;
+                flex-shrink: 0;
+            }
+
+            .section {
+                padding: 15px;
+            }
+
+            .matrix-comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 4px 8px var(--shadow);
+            display: none;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .back-to-top.show {
+            display: block;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-top">
+                <h1>📚 Kravarbete & Kommunikation</h1>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button>
+            </div>
+            <nav class="nav">
+                <div class="nav-content">
+                    <h2>📑 Snabbnavigation</h2>
+                    <div class="nav-links">
+                        <a href="#quickstart">Snabbstart</a>
+                        <a href="#lektion1">Lektion 1</a>
+                        <a href="#lektion2">Lektion 2</a>
+                        <a href="#lektion3">Lektion 3</a>
+                        <a href="#matriser">Matriser</a>
+                        <a href="#forstudie">Teknisk Förstudie</a>
+                        <a href="#gruppdynamik">Gruppdynamik</a>
+                        <a href="#flashcards">Flashcards</a>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <div class="container">
+
+        <!-- Snabbstart -->
+        <section id="quickstart" class="section">
+            <h2>🚀 Snabbstart (30–60 min)</h2>
+            <ol>
+                <li>Läs <strong>Lektion 1–3: Snabb översikt</strong> (5 min/lektion)</li>
+                <li>Gå igenom <strong>Nyckelbegrepp</strong> (5–10 min/lektion)</li>
+                <li>Välj <strong>3 övningsfrågor</strong>/lektion och jämför med <strong>facit</strong> (15–20 min/lektion)</li>
+                <li>Repetera med <strong>flashcards</strong> (5 min/lektion)</li>
+            </ol>
+            <p style="margin-top: 15px;"><strong>Pro-tips:</strong> Markera begrepp du tvekar på. Skriv 1–2 egna exempel per metod (Mendelow/Eisenhower/MoSCoW).</p>
+        </section>
+
+        <!-- Lektion 1 -->
+        <section id="lektion1" class="section">
+            <h2>📖 Lektion 1 – Kravarbete & kommunikation</h2>
+            
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Kort översikt (5–8 punkter)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li>Från <strong>behov → mätbara krav → leverans</strong> som ger affärsnytta</li>
+                    <li>Kursmål: <strong>kunskaper, färdigheter, kompetenser</strong></li>
+                    <li><strong>Typer av krav:</strong> funktionella (vad) vs icke‑funktionella (hur bra). Bankapp-exempel</li>
+                    <li><strong>Projektmodeller:</strong> Agilt (Scrum/Kanban/XP), Vattenfall, PRINCE2, Lean, PMI – välj efter kontext</li>
+                    <li><strong>User stories & acceptanskriterier</strong> – syntax och testbarhet, koppling till personas</li>
+                    <li><strong>Jira-grunder:</strong> backlog, sprint, board; Epic/Story/Task/Bug</li>
+                    <li><strong>Estimering:</strong> story points, planning poker, velocity</li>
+                    <li><strong>Prototyper/test:</strong> wireframe → mockup → prototype för tidig utvärdering</li>
+                </ul>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Nyckelbegrepp</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="key-concept">
+                    <strong>Kravhantering:</strong> Strukturerat sätt att definiera/analysera/dokumentera och hantera krav genom livscykeln
+                </div>
+                <div class="key-concept">
+                    <strong>Funktionellt krav (vad):</strong> t.ex. "logga in med BankID"
+                </div>
+                <div class="key-concept">
+                    <strong>Icke‑funktionellt krav (hur bra):</strong> t.ex. "inloggning ≤ 3 s; 99,9% upptid"
+                </div>
+                <div class="key-concept">
+                    <strong>User story:</strong> "Som [roll] vill jag [mål] så att [nytta]". + acceptanskriterier
+                </div>
+                <div class="key-concept">
+                    <strong>Persona:</strong> fiktiv användare för behov/design
+                </div>
+                <div class="key-concept">
+                    <strong>Backlog / Sprint / Board:</strong> att‑göra / tidslåda / visuell tavla
+                </div>
+                <div class="key-concept">
+                    <strong>Epic / Story / Task / Bug:</strong> tema / användarvärde / aktivitet / fel
+                </div>
+                <div class="key-concept">
+                    <strong>Story points/Velocity/Planning poker:</strong> relativt mått; planeringsunderlag; gemensam estimering
+                </div>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Svåra delar (att prioritera)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ol>
+                    <li><strong>Testbara icke‑funktionella krav</strong> (mätbarhet, t.ex. svarstid, upptid, PSD2/GDPR)</li>
+                    <li><strong>Koppla stories↔acceptanskriterier</strong> (def. av "klart")</li>
+                    <li><strong>Val av projektmodell</strong> (trade‑offs agilt vs vattenfall)</li>
+                    <li><strong>Estimering</strong> med story points (teamkalibrering)</li>
+                    <li><strong>Struktur i Jira</strong> (Epic→Story→Task för spårbarhet)</li>
+                </ol>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Övningsfrågor (10 st)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="practice-question">
+                    <strong>1.</strong> Skillnad mellan behov, funktionellt krav och icke‑funktionellt krav (vardagsex.)
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Behov = "gott kaffe"; funktionellt = "maskinen ska brygga espresso"; icke-funktionellt = "bryggtid ≤ 30s; temperatur 92–96°C"</div>
+                </div>
+                <div class="practice-question">
+                    <strong>2.</strong> User story för "påminnelse om busskortets saldo" + 3 acceptanskriterier
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Story: "Som pendlare vill jag få saldo-påminnelse så att jag inte missar bussen." Kriterier: (i) Notis skickas när saldo < 50 kr, (ii) Notis inom 1 min efter att saldot passerat gräns, (iii) Användaren kan ändra gränsvärdet</div>
+                </div>
+                <div class="practice-question">
+                    <strong>3.</strong> Två mätbara icke‑funktionella krav för en bankapp
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Ex: "99,9% upptid per månad", "Svarstid < 300 ms för saldo"</div>
+                </div>
+                <div class="practice-question">
+                    <strong>4.</strong> När passar Vattenfall bättre än Agilt? Scenario
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Ex: Byggbro – krav fasta, sekventiellt arbete, höga kostnader för sena ändringar</div>
+                </div>
+                <div class="practice-question">
+                    <strong>5.</strong> Matcha Jira‑begrepp: Epic/Story/Task/Bug ↔︎ (tema/användarvärde/aktivitet/fel)
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Epic = tema, Story = användarvärde, Task = aktivitet, Bug = fel</div>
+                </div>
+                <div class="practice-question">
+                    <strong>6.</strong> Rangordna A("logga in"), B("betala räkning"), C("transaktionshistorik") och motivera
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Ofta A→B→C (inloggning möjliggör betalning; historik efter kärnfunktion). Motivera med kundvärde och risk</div>
+                </div>
+                <div class="practice-question">
+                    <strong>7.</strong> Vad mäter story points (och inte)? Varför bra för planering?
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Story points = relativ komplexitet/osäkerhet/omfång; inte timmar. Bra för velocity och jämförelse</div>
+                </div>
+                <div class="practice-question">
+                    <strong>8.</strong> Planning poker i tre steg + varför visa kort samtidigt
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Läs story → alla väljer kort → avslöja samtidigt (undvik anchoring) → diskutera spridning → revotera</div>
+                </div>
+                <div class="practice-question">
+                    <strong>9.</strong> Två fördelar med tidiga prototyper
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Tidig feedback, minskar missförstånd och omarbete</div>
+                </div>
+                <div class="practice-question">
+                    <strong>10.</strong> Välj metod (Scrum/Kanban/PRINCE2/Lean) och hur den påverkar kravhantering
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Exempelsvar: Scrum → kräver stories med tydliga acceptanskriterier inför sprintplanering</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lektion 2 -->
+        <section id="lektion2" class="section">
+            <h2>📖 Lektionspass 2 – Planera, genomföra, avsluta & lämna över</h2>
+            
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Kort översikt (5–8 punkter)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li><strong>Projektstorlek & arbetssätt:</strong> uppgift/uppdrag/projekt beror på osäkerhet + samordning</li>
+                    <li><strong>Projektfaser:</strong> idé → förstudie → start → genomförande → avslut → överlämning/effekt</li>
+                    <li><strong>Förstudie & projektdirektiv:</strong> varför/nytta; ramar (mål, scope, roller, budget, risk, milstolpar)</li>
+                    <li><strong>Agilt + direktiv:</strong> levande direktiv = mandat & riktning (inte detaljstyrning)</li>
+                    <li><strong>Genomförande:</strong> hinderborttagning, inkrement, beslut/ändringslogg, tydlig status</li>
+                    <li><strong>Avslut & överlämning:</strong> formellt stänga, godkänna, lärdomar; mottagare realiserar effektmål & förvaltning/SLA</li>
+                    <li><strong>Rapportering & beställarfokus:</strong> prognos + effekter</li>
+                    <li><strong>Varför projekt misslyckas:</strong> ändrade prioriteringar, dålig kravinsamling, otydliga mål/kommunikation</li>
+                </ul>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Nyckelbegrepp</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="key-concept">
+                    <strong>Uppgift/Uppdrag/Projekt</strong> – välj arbetssätt efter komplexitet
+                </div>
+                <div class="key-concept">
+                    <strong>Idéfas</strong> – fånga/värdera/återkoppla idéer
+                </div>
+                <div class="key-concept">
+                    <strong>Förstudie</strong> – varför/vad (behov, intressenter, alternativ, grovtid/resurs)
+                </div>
+                <div class="key-concept">
+                    <strong>Projektdirektiv</strong> – vad som ska uppnås (SMART‑mål, scope, roller, budget, risk, milstolpar)
+                </div>
+                <div class="key-concept">
+                    <strong>Startfas</strong> – organisera och planera hur
+                </div>
+                <div class="key-concept">
+                    <strong>Successiva leveranser</strong> – mindre inkrement för tidig nytta/feedback
+                </div>
+                <div class="key-concept">
+                    <strong>Beslutslogg/Ändringslog</strong> – små vs stora beslut/ändringar
+                </div>
+                <div class="key-concept">
+                    <strong>Effekthemtagning</strong> – nyttorealisering efter leverans (förvaltning/SLA)
+                </div>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Övningsfrågor (10 st)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="practice-question">
+                    <strong>1.</strong> Vardagsex. uppgift/uppdrag/projekt
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Uppgift = laga middag (lågrisk, själv); uppdrag = veckomeny åt familjen (kända mönster); projekt = bröllopsfest (många beroenden/osäkerhet)</div>
+                </div>
+                <div class="practice-question">
+                    <strong>2.</strong> Fyra förstudiefrågor
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Problem vi löser, användare/behov, funktioner, risker/begränsningar (skapar beslutsunderlag)</div>
+                </div>
+                <div class="practice-question">
+                    <strong>3.</strong> SMART effektmål & resultatmål (skolapp)
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Effekt: "Öka närvaro i skolan 10% inom 6 mån." Resultat: "Lansera app v1 med frånvarorapportering senast 31 jan."</div>
+                </div>
+                <div class="practice-question">
+                    <strong>4.</strong> Fem rubriker i projektdirektiv
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Bakgrund/syfte, mål (SMART), scope, roller/organisation, budget/resurser, tidsplan/milstolpar, risker/beroenden</div>
+                </div>
+                <div class="practice-question">
+                    <strong>5.</strong> Skillnad startfas vs förstudie
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Förstudie = om vi ska göra och varför; Start = hur vi organiserar och planerar det vi beslutat</div>
+                </div>
+                <div class="practice-question">
+                    <strong>6.</strong> Tre fördelar med successiva leveranser
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Tydlighet & fokus, tidig nytta, snabb feedback → bättre anpassning</div>
+                </div>
+                <div class="practice-question">
+                    <strong>7.</strong> Beslutslogg vs ändringslog
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Beslutslogg: "Byt ikonfärg blå→grön" (litet). Ändringslogg: "Ny betalmetod läggs till, påverkar scope/tid/budget" (stort)</div>
+                </div>
+                <div class="practice-question">
+                    <strong>8.</strong> Kort status för beställare inkl. prognos
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">"Status: Grön. Leverans 1 klar; risk: API-försening. Prognos: oförändrat slutdatum; motåtgärd: temporär mock."</div>
+                </div>
+                <div class="practice-question">
+                    <strong>9.</strong> Två åtgärder mot fel kravinsamling
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Tidig intressentkarta + strukturerade intervjuer/workshops med gemensamma acceptanskriterier</div>
+                </div>
+                <div class="practice-question">
+                    <strong>10.</strong> Överlämning & effekthemtagning
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Projektet stänger, mottagare implementerar, tar emot synpunkter, korrigerar och säkrar förvaltning/SLA för att nå effektmålen</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lektion 3 -->
+        <section id="lektion3" class="section">
+            <h2>📖 Lektion 3 – Ledarskap, kommunikation, intressenter & prioritering</h2>
+            
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Kort översikt (5–8 punkter)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li><strong>Ledarskap & självledarskap:</strong> närvaro, gränser, resultatfokus; leda sig själv</li>
+                    <li><strong>Kommunikation & värderingar:</strong> rätt info → arbetsro/trygghet; mindre rykten</li>
+                    <li><strong>Intressentanalys – syfte & resultat:</strong> hitta påverkan och plan</li>
+                    <li><strong>Mendelow‑matris:</strong> makt × intresse → strategi</li>
+                    <li><strong>Intressentanalys steg‑för‑steg:</strong> bruttolista → inflytande → intresse</li>
+                    <li><strong>Eisenhower‑matrisen:</strong> viktigt × brådskande</li>
+                    <li><strong>MoSCoW‑prioritering:</strong> Must/Should/Could/Won't</li>
+                </ul>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Nyckelbegrepp</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="key-concept">
+                    <strong>Ledarskap i projekt</strong> – beteenden som skapar trygghet/mål/glädje
+                </div>
+                <div class="key-concept">
+                    <strong>Självledarskap</strong> – styra sig själv (självförtroende/känsla/bild)
+                </div>
+                <div class="key-concept">
+                    <strong>Intressent</strong> – påverkar/påverkas
+                </div>
+                <div class="key-concept">
+                    <strong>Mendelow</strong> – makt/inflytande × intresse →
+                    <ul style="margin-top: 10px;">
+                        <li>Hög/Hög: Hantera aktivt</li>
+                        <li>Hög/Låg: Håll nöjda</li>
+                        <li>Låg/Hög: Håll informerade</li>
+                        <li>Låg/Låg: Bevaka</li>
+                    </ul>
+                </div>
+                <div class="key-concept">
+                    <strong>Eisenhower</strong> – viktigt/brådskande → gör/planera/delegera/ta bort
+                </div>
+                <div class="key-concept">
+                    <strong>MoSCoW</strong> – Must/Should/Could/Won't
+                </div>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Övningsfrågor (10 st)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="practice-question">
+                    <strong>1.</strong> Tre beteenden som visar gott ledarskap
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Ex: närvarande, sätter gränser, lär av misstag, driver mot gemensamma mål</div>
+                </div>
+                <div class="practice-question">
+                    <strong>2.</strong> Vad är självledarskap? Två egna exempel
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Att styra sig själv; ex: planera veckan i förväg, reflektera över beteende och justera fokus</div>
+                </div>
+                <div class="practice-question">
+                    <strong>3.</strong> Definiera intressent + två skäl för analys
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Intressent påverkar/påverkas; behövs för stöd/hantering av motstånd och planerad kommunikation</div>
+                </div>
+                <div class="practice-question">
+                    <strong>4.</strong> Steg 1–3 i intressentanalys
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Steg 1 bruttolista/kluster; Steg 2 inflytande; Steg 3 intresse (drivkrafter, info-nivå)</div>
+                </div>
+                <div class="practice-question">
+                    <strong>5.</strong> Chef med hög makt/lågt intresse – strategi?
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">"Håll nöjd": informera rätt, involvera vid milstolpar</div>
+                </div>
+                <div class="practice-question">
+                    <strong>6.</strong> Placera i Eisenhower: akut bugg / planera sprintmål / slack-DM / träning
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Akut bugg: Viktigt/Brådskande; Sprintmål: Viktigt/Inte brådskande; Slack-meddelanden: ofta Inte viktigt/Brådskande; Träning: Viktigt/Inte brådskande</div>
+                </div>
+                <div class="practice-question">
+                    <strong>7.</strong> Skriv fyra krav och sortera med MoSCoW
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Eget exempel; sortera med Must/Should/Could/Won't</div>
+                </div>
+                <div class="practice-question">
+                    <strong>8.</strong> Exempel formellt vs informellt inflytande
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Formellt: beslutsmandat/budget; informellt: erfaren auktoritet/nätverk</div>
+                </div>
+                <div class="practice-question">
+                    <strong>9.</strong> Varför inte göra intressentanalys en gång?
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Intressenter förändras över tid/faser; analysen är färskvara</div>
+                </div>
+                <div class="practice-question">
+                    <strong>10.</strong> "Rätt info skapar arbetsro" – två veckovisa saker att kommunicera
+                    <button class="toggle-answer" onclick="toggleAnswer(this)">Visa svar</button>
+                    <div class="answer">Ex: lägesbild + prognos, risker/åtgärder, kommande beslut</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matriser -->
+        <section id="matriser" class="section">
+            <h2>📊 Mendelow vs. Eisenhower vs. MoSCoW</h2>
+            
+            <div class="matrix-comparison">
+                <div class="matrix-card">
+                    <h4>1) Mendelow – Intressentanalys</h4>
+                    <p><strong>Syfte:</strong> Välja hur du hanterar intressenter</p>
+                    <p><strong>Axlar:</strong> makt/inflytande × intresse</p>
+                    <p><strong>Strategi per ruta:</strong></p>
+                    <ul>
+                        <li>Hög/Hög: <strong>Hantera aktivt</strong></li>
+                        <li>Hög/Låg: <strong>Håll nöjda</strong></li>
+                        <li>Låg/Hög: <strong>Håll informerade</strong></li>
+                        <li>Låg/Låg: <strong>Bevaka</strong></li>
+                    </ul>
+                    <p><strong>När används:</strong> Planering/omplanering, vid större beslut</p>
+                </div>
+
+                <div class="matrix-card">
+                    <h4>2) Eisenhower – Tid & uppgifter</h4>
+                    <p><strong>Syfte:</strong> Vad görs nu/planeras/delegeras/stryks</p>
+                    <p><strong>Rutor:</strong></p>
+                    <ul>
+                        <li>Viktigt+Brådskande: <strong>Gör nu</strong></li>
+                        <li>Viktigt+Inte brådskande: <strong>Planera</strong></li>
+                        <li>Inte viktigt+Brådskande: <strong>Delegera/minimera</strong></li>
+                        <li>Inte viktigt+Inte brådskande: <strong>Ta bort</strong></li>
+                    </ul>
+                    <p><strong>När används:</strong> Veckoplanering, daglig triage, sprintplanering</p>
+                </div>
+
+                <div class="matrix-card">
+                    <h4>3) MoSCoW – Kravprioritering</h4>
+                    <p><strong>Syfte:</strong> Sortera krav efter nödvändighet/värde</p>
+                    <p><strong>Kategorier:</strong></p>
+                    <ul>
+                        <li><strong>Must:</strong> Måste in för att fungera/laglig</li>
+                        <li><strong>Should:</strong> Bör in – högt värde</li>
+                        <li><strong>Could:</strong> Trevligt om det hinns med</li>
+                        <li><strong>Won't (nu):</strong> Inte i denna release</li>
+                    </ul>
+                    <p><strong>När används:</strong> Kravworkshops, backlog-refinement, releaseplanering</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; padding: 20px; background: var(--bg); border-radius: 8px; border: 2px solid var(--primary);">
+                <h4>Hur de hänger ihop (praktisk ordning)</h4>
+                <ol style="margin-top: 15px;">
+                    <li><strong>Mendelow:</strong> förstå <em>vem</em> och <em>hur mycket</em></li>
+                    <li><strong>MoSCoW:</strong> prioritera <em>vad</em> med rätt personer</li>
+                    <li><strong>Eisenhower:</strong> planera <em>när/hur</em> arbetet görs i vardagen</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Teknisk Förstudie -->
+        <section id="forstudie" class="section">
+            <h2>🔧 Teknisk förstudie – steg-för-steg</h2>
+            
+            <div style="background: var(--bg); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--primary);">
+                <p><strong>Kort definition:</strong> Beslutsunderlag som svarar på <strong>varför, vad, hur, när, kostnad, risker och vem</strong> innan byggstart.</p>
+                <p style="margin-top: 10px;"><em>En teknisk förstudie är som att göra en byggplan för en Lego-stad: först bestämmer ni varför den behövs, vilka hus (krav) som ska byggas, vilka klossar (teknik) som krävs, hur lång tid det tar, vilka risker som finns om bitar saknas, och vem som bygger vad – innan ni börjar sätta ihop klossarna.</em></p>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Steg & exempel (+ vanliga misstag)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ol>
+                    <li><strong>Syfte & mål</strong> – varför projektet finns; beslut efter förstudien<br>
+                        <em>Ex:</em> "Skolwebb för schema/läxor/matsedel"; beslut: kör/pausa<br>
+                        <em>Misstag:</em> fluffiga mål</li>
+                    <li><strong>Bakgrund</strong> – nuläge/problem<br>
+                        <em>Ex:</em> info spritt → elever missar läxor<br>
+                        <em>Misstag:</em> saknar fakta om nuvarande processer</li>
+                    <li><strong>Målbild</strong> – effektmål vs projektmål<br>
+                        <em>Ex:</em> Effekt: −50% missade läxor/3 mån. Projekt: lansera webbsida<br>
+                        <em>Misstag:</em> blanda effekt/leverans</li>
+                    <li><strong>Omfattning & avgränsning</strong> – ingår/ingår inte + beroenden<br>
+                        <em>Ex:</em> ingår: schema/läxor/matsedel; ingår inte: chatt/betyg<br>
+                        <em>Misstag:</em> inga "ingår inte" → scope creep</li>
+                    <li><strong>Intressenter & roller</strong> – beställare/tekniskt ansvar/användare<br>
+                        <em>Misstag:</em> oklara roller</li>
+                    <li><strong>Kravanalys</strong> – funktionella/icke‑funktionella/regulatoriska + validering<br>
+                        <em>Ex:</em> "< 2 s laddtid"; GDPR; användartest varje sprint<br>
+                        <em>Misstag:</em> omätbara krav</li>
+                    <li><strong>Teknisk analys</strong> – arkitektur, integrationer, teknikval, drift<br>
+                        <em>Misstag:</em> för tidig detaljkod; ignorera systemkopplingar</li>
+                    <li><strong>Riskanalys</strong> – sannolikhet × konsekvens + åtgärder & ägare<br>
+                        <em>Misstag:</em> listor utan åtgärd/ägare</li>
+                    <li><strong>Tid & resurser</strong> – faser/sprintar, milstolpar, kompetenser, buffert<br>
+                        <em>Misstag:</em> glömmer beroenden/buffert</li>
+                    <li><strong>Genomförandestrategi</strong> – metod (Scrum/Kanban/Vattenfall) och rytm<br>
+                        <em>Misstag:</em> "agilt" utan praktiskt upplägg</li>
+                    <li><strong>Ekonomi</strong> – utveckling/licenser/drift/support + antaganden/besparingar<br>
+                        <em>Misstag:</em> glömmer förvaltning</li>
+                    <li><strong>Kvalitet & uppföljning</strong> – kodstandard, test, DoD, versionshantering<br>
+                        <em>Misstag:</em> ingen tydlig DoD</li>
+                    <li><strong>Rekommendation & nästa steg</strong> – kör/pausa/komplettera + beslutspunkter<br>
+                        <em>Misstag:</em> otydlig rekommendation</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Gruppdynamik -->
+        <section id="gruppdynamik" class="section">
+            <h2>👥 Gruppdynamik – snabbguide</h2>
+            
+            <div style="background: var(--bg); padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--primary);">
+                <p><strong>Vad & varför:</strong> Förstå hur grupper mognar (FIRO), ge bra feedback, planera kommunikation och hålla effektiva möten.</p>
+                <p style="margin-top: 10px;"><em>Tänk er ett fotbollslag som precis bildats. Först är alla artiga och lite försiktiga, sen kommer frågorna om roller ("vem är back?"), ibland blir det tjafs, och till slut blir ni ett samspelt lag som vinner matcher.</em></p>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>FIRO (mognadsfaser)</h3>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li><strong>Tillhörighet</strong> – Alla är snälla, lite försiktiga — "får jag vara med?"</li>
+                    <li><strong>Rollsökning</strong> – Vem gör vad? Ibland blir det konflikter</li>
+                    <li><strong>Samhörighet</strong> – Nu lirar ni ihop och fokuserar på uppgiften</li>
+                    <li>Mellanpassager: <strong>Gemyt</strong> (alla känner sig med), <strong>Idyll</strong> (allt känns löst — men man måste ändå jobba)</li>
+                </ul>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Feedback & Johari</h3>
+            </div>
+            <div class="collapsible-content">
+                <p>Ge feedback: <strong>beteende → effekt → önskan</strong> (sakligt & snällt)</p>
+                <p><em>Exempel:</em> "När du pratar fort missar jag… kan du ta det långsammare?"</p>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Kommunikationsplan</h3>
+            </div>
+            <div class="collapsible-content">
+                <p><strong>Varför, budskap, målgrupp, kanaler, mål (kunskap/attityd/handling)</strong></p>
+                <p><em>Ex:</em> Loppis – "Lämna saker före fredag"; veckobrev + klasschatt; mål 90% i tid</p>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Mötesteknik</h3>
+            </div>
+            <div class="collapsible-content">
+                <p><strong>Före:</strong> syfte, agenda, deltagare, tid/plats, underlag</p>
+                <p><strong>Under:</strong> alla kommer till tals, håll fokus, anteckna, summera + next step</p>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Vanliga misstag → Fix</h3>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li>Fastna i snällfas → <strong>prata roller tidigt</strong></li>
+                    <li>Otydliga roller → <strong>bestäm ansvar/beslutsrätt</strong></li>
+                    <li>Sårande/utebliven feedback → <strong>beteende‑effekt‑önskan</strong></li>
+                    <li>Ingen kommunikationsplan → <strong>definiera budskap/målgrupp/kanaler</strong></li>
+                    <li>Möten utan syfte → <strong>kort agenda, tidsram, summering</strong></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Flashcards -->
+        <section id="flashcards" class="section">
+            <h2>🎴 Flashcards</h2>
+            <p style="margin-bottom: 20px;">Klicka på kortet för att se svaret!</p>
+            
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Flashcards – Lektion 1 (20 Q/A)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad är kravhantering?</div>
+                    <div class="flashcard-answer">A: Processen att definiera, analysera, dokumentera och hantera krav genom livscykeln</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Funktionellt vs icke‑funktionellt krav?</div>
+                    <div class="flashcard-answer">A: Vad systemet gör vs hur bra det gör det</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Syntax för user story?</div>
+                    <div class="flashcard-answer">A: Som [roll] vill jag [mål] så att [nytta]</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför acceptanskriterier?</div>
+                    <div class="flashcard-answer">A: Gör "klart" tydligt och testbart</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Persona?</div>
+                    <div class="flashcard-answer">A: Fiktiv användarprofil för behov/design</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Backlog?</div>
+                    <div class="flashcard-answer">A: Samlad lista över arbete</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Sprint?</div>
+                    <div class="flashcard-answer">A: Tidslåda (t.ex. 2 veckor) för utvalt arbete</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Board?</div>
+                    <div class="flashcard-answer">A: Visuell tavla (todo/pågår/klart)</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Epic?</div>
+                    <div class="flashcard-answer">A: Stort initiativ/tema med flera stories</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Story?</div>
+                    <div class="flashcard-answer">A: Användarcentrerat arbete som ger värde</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Task?</div>
+                    <div class="flashcard-answer">A: Konkret aktivitet kopplad till en story</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Bug?</div>
+                    <div class="flashcard-answer">A: Fel som ska åtgärdas</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Story points mäter…</div>
+                    <div class="flashcard-answer">A: Relativ komplexitet/omfång/osäkerhet (inte tid)</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Velocity är…</div>
+                    <div class="flashcard-answer">A: Teamets levererade story points per sprint</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Planning poker syfte?</div>
+                    <div class="flashcard-answer">A: Gemensam förståelse och kalibrerad estimering</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: När passar Vattenfall?</div>
+                    <div class="flashcard-answer">A: När krav är stabila och arbete sekventiellt</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad betonar Lean?</div>
+                    <div class="flashcard-answer">A: Minimera slöseri, maximera kundnytta</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: PRINCE2 fokuserar på…</div>
+                    <div class="flashcard-answer">A: Styrning, roller och kontroll</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför prototyper tidigt?</div>
+                    <div class="flashcard-answer">A: Snabb feedback, färre missförstånd</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Icke‑funktionellt login‑krav?</div>
+                    <div class="flashcard-answer">A: "Svarstid ≤ 3 s; 99,9% upptid"</div>
+                </div>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Flashcards – Lektion 2 (20 Q/A)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: När räcker "uppgift" istället för "projekt"?</div>
+                    <div class="flashcard-answer">A: Liten omfattning/risk och minimal samordning</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Syftet med idéfasen?</div>
+                    <div class="flashcard-answer">A: Fånga, värdera och välja idéer att gå vidare med</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två kärnfrågor i förstudien?</div>
+                    <div class="flashcard-answer">A: Vilket problem? Vilka användare/behov?</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Projektdirektiv beskriver…</div>
+                    <div class="flashcard-answer">A: Vad som ska uppnås, inte hur</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två måltyper i direktivet?</div>
+                    <div class="flashcard-answer">A: Effektmål och resultatmål</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad är scope?</div>
+                    <div class="flashcard-answer">A: Vad som ingår/inte ingår</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför behövs direktiv i agilt?</div>
+                    <div class="flashcard-answer">A: Ger mandat/riktning utan att kväva agiliteten</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: En aktivitet i startfasen?</div>
+                    <div class="flashcard-answer">A: Intressentanalys, plan/budget, risker, uppföljning</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två fokus i genomförandet?</div>
+                    <div class="flashcard-answer">A: Ta bort hinder; leverera successivt</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad är successiva leveranser?</div>
+                    <div class="flashcard-answer">A: Mindre del‑leveranser för tidig nytta/feedback</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: När beslutslogg?</div>
+                    <div class="flashcard-answer">A: För mindre, operativa beslut</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: När ändringslogg?</div>
+                    <div class="flashcard-answer">A: Vid ändringar som påverkar mål/ramar</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför demo istället för lång rapport?</div>
+                    <div class="flashcard-answer">A: Tydlig status genom visat resultat</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad ingår i överlämning?</div>
+                    <div class="flashcard-answer">A: Mottagare implementerar, tar feedback, säkrar förvaltning/SLA</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Effekthemtagning betyder…</div>
+                    <div class="flashcard-answer">A: Arbetet för att få ut nyttan efter leverans</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Beställare vill främst se…</div>
+                    <div class="flashcard-answer">A: Prognos, risker och effekt – inte bara nuläge</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vanlig orsak till misslyckande?</div>
+                    <div class="flashcard-answer">A: Inkorrekt kravinsamling</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Åtgärd mot ändrade prioriteringar?</div>
+                    <div class="flashcard-answer">A: Tydlig målbild + regelbunden omprioritering</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Var hör SMART hemma?</div>
+                    <div class="flashcard-answer">A: Mål i projektdirektiv</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vem ansvarar för nyttan efter projektet?</div>
+                    <div class="flashcard-answer">A: Mottagaren/verksamheten</div>
+                </div>
+            </div>
+
+            <div class="collapsible" onclick="toggleCollapse(this)">
+                <h3>Flashcards – Lektion 3 (20 Q/A)</h3>
+            </div>
+            <div class="collapsible-content">
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Tre kännetecken på gott ledarskap?</div>
+                    <div class="flashcard-answer">A: Närvaro, tydliga gränser, resultatfokus</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Vad är självledarskap?</div>
+                    <div class="flashcard-answer">A: Att styra sig själv medvetet</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: "Självbild–insikt" är…</div>
+                    <div class="flashcard-answer">A: Vem jag är, hur andra ser mig och påverkas</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför rätt info?</div>
+                    <div class="flashcard-answer">A: Skapar arbetsro och minskar rykten</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Definition av intressent?</div>
+                    <div class="flashcard-answer">A: Den som påverkar/påverkas av arbetet</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Syftet med intressentanalys?</div>
+                    <div class="flashcard-answer">A: Få stöd och hantera motstånd; planera kommunikation</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två axlar i Mendelow?</div>
+                    <div class="flashcard-answer">A: Makt/Inflytande och Intresse</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Strategi för hög makt/högt intresse?</div>
+                    <div class="flashcard-answer">A: Hantera aktivt/tätt samarbete</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Steg 1 i intressentanalys?</div>
+                    <div class="flashcard-answer">A: Bruttolista och klustring</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Steg 2?</div>
+                    <div class="flashcard-answer">A: Bedöm inflytande (formellt/informellt, resurser)</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Steg 3?</div>
+                    <div class="flashcard-answer">A: Bedöm intresse (drivkrafter, info‑nivå)</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför färskvara?</div>
+                    <div class="flashcard-answer">A: Behov/makt ändras över tid</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två rutor att prioritera långsiktigt?</div>
+                    <div class="flashcard-answer">A: Viktigt/Inte brådskande</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Exempel "Inte viktigt/Brådskande"?</div>
+                    <div class="flashcard-answer">A: Många möten/DMs, andras issues</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: M, S, C, W står för…</div>
+                    <div class="flashcard-answer">A: Must, Should, Could, Won't</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: När placera i "Won't"?</div>
+                    <div class="flashcard-answer">A: Om det inte ryms i denna release men kan tas senare</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Formellt inflytande?</div>
+                    <div class="flashcard-answer">A: Budget- eller beslutsmandat</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Informellt inflytande?</div>
+                    <div class="flashcard-answer">A: Oformell auktoritet/nätverk</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Två saker att kommunicera varje vecka?</div>
+                    <div class="flashcard-answer">A: Lägesbild/prognos och risk/åtgärd</div>
+                </div>
+                <div class="flashcard" onclick="flipCard(this)">
+                    <div class="flashcard-question">Q: Varför räcker inte "allt är viktigt"?</div>
+                    <div class="flashcard-answer">A: Krävs prioritering för värde i tid</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <button class="back-to-top" onclick="scrollToTop()" id="backToTop">↑</button>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButton(newTheme);
+        }
+
+        function updateThemeButton(theme) {
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = theme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        updateThemeButton(savedTheme);
+
+        // Collapsible sections
+        function toggleCollapse(element) {
+            element.classList.toggle('active');
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+        }
+
+        // Flashcard flip
+        function flipCard(element) {
+            element.classList.toggle('flipped');
+        }
+
+        // Toggle answer visibility
+        function toggleAnswer(button) {
+            const answer = button.nextElementSibling;
+            answer.classList.toggle('show');
+            button.textContent = answer.classList.contains('show') ? 'Dölj svar' : 'Visa svar';
+        }
+
+        // Back to top button
+        window.addEventListener('scroll', () => {
+            const button = document.getElementById('backToTop');
+            if (window.pageYOffset > 300) {
+                button.classList.add('show');
+            } else {
+                button.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scrolling for anchor links with offset for fixed navbar
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 100; // Height of fixed navbar
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+
+                    // Update active state
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Highlight active nav link on scroll
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            const headerOffset = 120;
+            const scrollPosition = window.pageYOffset + headerOffset;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        // Update active nav on scroll
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    updateActiveNavLink();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // Set initial active state
+        updateActiveNavLink();
+    </script>
+</body>
+</html>
