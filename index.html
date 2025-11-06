@@ -458,6 +458,145 @@
             background: var(--primary-dark);
             transform: translateY(-3px);
         }
+
+        /* Todo section styles */
+        .deadline {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        [data-theme="dark"] .deadline {
+            background: #78350f;
+            border-left-color: #fbbf24;
+        }
+
+        .deadline strong {
+            color: #856404;
+        }
+
+        [data-theme="dark"] .deadline strong {
+            color: #fef3c7;
+        }
+
+        .phase {
+            background: var(--bg);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .phase h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .todo-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .todo-list li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .todo-list li:before {
+            content: "☐";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+            color: var(--primary);
+        }
+
+        .todo-list li.sub-item {
+            padding-left: 50px;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        .todo-list li.sub-item:before {
+            content: "○";
+            color: var(--secondary);
+        }
+
+        .todo-summary {
+            background: var(--accent);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .todo-summary h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .requirements {
+            background: var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .requirements h3 {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .requirements ul {
+            list-style: disc;
+            padding-left: 30px;
+        }
+
+        .requirements li:before {
+            display: none;
+        }
+
+        /* Download section styles */
+        .download-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .download-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px var(--shadow);
+            transform: translateY(-1px);
+        }
+
+        .download-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .download-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px var(--shadow);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body>
@@ -479,6 +618,8 @@
                         <a href="#forstudie">Teknisk Förstudie</a>
                         <a href="#gruppdynamik">Gruppdynamik</a>
                         <a href="#flashcards">Flashcards</a>
+                        <a href="#todo">Todo</a>
+                        <a href="#downloads">Download/Ref</a>
                     </div>
                 </div>
             </nav>
@@ -1257,6 +1398,285 @@
                 <div class="flashcard" onclick="flipCard(this)">
                     <div class="flashcard-question">Q: Varför räcker inte "allt är viktigt"?</div>
                     <div class="flashcard-answer">A: Krävs prioritering för värde i tid</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Todo -->
+        <section id="todo" class="section">
+            <h2>📋 Todo-lista: Individuell Inlämningsuppgift</h2>
+            
+            <div class="deadline">
+                <strong>⏰ Deadline:</strong>
+            </div>
+            
+            <div class="requirements">
+                <h3>Krav:</h3>
+                <ul>
+                    <li>Längd: 1–3 sidor (minst en A4, ca 2500 tecken inklusive blanksteg)</li>
+                    <li>Format: PDF</li>
+                    <li>Filnamn: fornamn.efternamn.pdf</li>
+                    <li>Fem rubriker måste finnas med (se README.md för detaljer)</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 1: Förberedelse och Reflektion</h3>
+                <ul class="todo-list">
+                    <li>Gå igenom grupparbetet och dokumentationen</li>
+                    <li>Identifiera din specifika roll och bidrag</li>
+                    <li>Samla konkreta exempel från projektet</li>
+                    <li>Läsa igenom kursmaterial och anteckningar</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 2: Skrivning - Del 1: Min roll och mitt ansvar i gruppen</h3>
+                <ul class="todo-list">
+                    <li>Beskriv din roll i projektet (specifikt och konkret)</li>
+                    <li>Lista dina konkreta bidrag och uppgifter</li>
+                    <li>Reflektera över hur du påverkade gruppens arbete</li>
+                    <li>Beskriv hur du hanterade samarbete</li>
+                    <li>Reflektera över eventuella konflikter eller utmaningar i samarbetet</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 3: Skrivning - Del 2: Utmaningar och lärdomar</h3>
+                <ul class="todo-list">
+                    <li>Identifiera de mest utmanande delarna:
+                        <ul class="todo-list">
+                            <li class="sub-item">Kommunikation</li>
+                            <li class="sub-item">Prioriteringar</li>
+                            <li class="sub-item">Tidsplanering</li>
+                            <li class="sub-item">Kravformulering</li>
+                        </ul>
+                    </li>
+                    <li>Beskriv hur du/gruppen hanterade varje utmaning</li>
+                    <li>Formulera konkreta lärdomar för framtida projekt</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 4: Skrivning - Del 3: Kravarbete i praktiken</h3>
+                <ul class="todo-list">
+                    <li>Beskriv hur du använde <strong>MoSCoW-metoden</strong>
+                        <ul class="todo-list">
+                            <li class="sub-item">Exempel på Must have, Should have, Could have</li>
+                            <li class="sub-item">Hur fungerade det i praktiken?</li>
+                        </ul>
+                    </li>
+                    <li>Beskriv hur du använde <strong>Personas</strong>
+                        <ul class="todo-list">
+                            <li class="sub-item">Vilka personas skapade ni?</li>
+                            <li class="sub-item">Hur påverkade det kravformuleringen?</li>
+                        </ul>
+                    </li>
+                    <li>Beskriv hur du använde <strong>User Stories</strong>
+                        <ul class="todo-list">
+                            <li class="sub-item">Exempel på user stories</li>
+                            <li class="sub-item">Hur hjälpte de er?</li>
+                        </ul>
+                    </li>
+                    <li>Beskriv <strong>riskanalys</strong>
+                        <ul class="todo-list">
+                            <li class="sub-item">Vilka risker identifierade ni?</li>
+                            <li class="sub-item">Hur hanterade ni dem?</li>
+                        </ul>
+                    </li>
+                    <li>Reflektera över vad som fungerade bra</li>
+                    <li>Reflektera över vad du skulle göra annorlunda</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 5: Skrivning - Del 4: Kommunikation och samarbete</h3>
+                <ul class="todo-list">
+                    <li>Beskriv kommunikationen inom gruppen
+                        <ul class="todo-list">
+                            <li class="sub-item">Vilka kanaler använde ni?</li>
+                            <li class="sub-item">Hur ofta kommunicerade ni?</li>
+                            <li class="sub-item">Vad fungerade bra/mindre bra?</li>
+                        </ul>
+                    </li>
+                    <li>Beskriv kommunikationen med intressenter
+                        <ul class="todo-list">
+                            <li class="sub-item">Vilka intressenter hade ni?</li>
+                            <li class="sub-item">Hur kommunicerade ni med dem?</li>
+                        </ul>
+                    </li>
+                    <li>Reflektera över hur kommunikationen påverkade:
+                        <ul class="todo-list">
+                            <li class="sub-item">Din förståelse av krav</li>
+                            <li class="sub-item">Rollförståelse</li>
+                            <li class="sub-item">Förståelse av leveranser</li>
+                        </ul>
+                    </li>
+                    <li>Koppla till psykologiska/kommunikativa insikter från kursen
+                        <ul class="todo-list">
+                            <li class="sub-item">Exempel från "Your Brain at Work"</li>
+                            <li class="sub-item">Kommunikationsmodeller från kursen</li>
+                            <li class="sub-item">Gruppdynamik</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 6: Skrivning - Del 5: Sammanfattning och personlig slutsats</h3>
+                <ul class="todo-list">
+                    <li>Sammanfatta de 3-5 viktigaste insikterna</li>
+                    <li>Beskriv hur kursen påverkat din syn på kravarbete</li>
+                    <li>Beskriv hur kursen påverkat din syn på kommunikation</li>
+                    <li>Beskriv hur kursen påverkat din syn på samarbete i digitala projekt</li>
+                </ul>
+            </div>
+            
+            <div class="phase">
+                <h3>Fase 7: Slutgiltig Hantering</h3>
+                <ul class="todo-list">
+                    <li>Kontrollera längd (minst 2500 tecken, 1-3 sidor)</li>
+                    <li>Läs igenom för stavning och grammatik</li>
+                    <li>Kontrollera att alla fem rubriker finns med</li>
+                    <li>Kontrollera att alla krav är uppfyllda</li>
+                    <li>Exportera till PDF</li>
+                    <li>Döp filen: fornamn.efternamn.pdf</li>
+                    <li>Lämna in via itslearning senast 7 november kl 1600</li>
+                </ul>
+            </div>
+            
+            <div class="todo-summary">
+                <h3>💡 Tips för Framgångsrik Reflektion</h3>
+                <ul style="list-style: disc; padding-left: 30px;">
+                    <li><strong>Var specifik:</strong> Använd konkreta exempel från ditt projekt</li>
+                    <li><strong>Var ärlig:</strong> Reflektera över både framgångar och misslyckanden</li>
+                    <li><strong>Koppla till teori:</strong> Länka dina erfarenheter till kursens innehåll</li>
+                    <li><strong>Var självkritisk:</strong> Visa att du kan analysera och lära av erfarenheter</li>
+                    <li><strong>Strukturera tydligt:</strong> Följ de fem rubrikerna och var tydlig i din struktur</li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid var(--border); color: var(--text-light); font-size: 0.9em;">
+                <p>📖 Se README.md för detaljerad kursöversikt och lektionssammanfattningar</p>
+            </div>
+        </section>
+
+        <!-- Downloads/References -->
+        <section id="downloads" class="section">
+            <h2>📥 Download/Ref – Källmaterial</h2>
+            <p style="margin-bottom: 20px;">Här kan du ladda ner alla käll-PDF:er som används i kursen.</p>
+            
+            <div style="display: grid; gap: 15px; margin-top: 20px;">
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Kursplan</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Kursplan 8. Kravarbete och kommunikation med kravställare</p>
+                    </div>
+                    <a href="Kursplan 8._Kravarbete_och_kommunikation_med_kravställare.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Lektion 1</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Lektion 1 krav 13 oktober</p>
+                    </div>
+                    <a href="Lektion 1 krav 13 oktober.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Lektionspass 2</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Lektionspass 2 23 oktober</p>
+                    </div>
+                    <a href="Lektionspass 2 23 oktober .pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Material 1 av 2</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">material 1 av 2 23 oktober</p>
+                    </div>
+                    <a href="material 1 av 2 23 oktober.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Lektion 3</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Krav lektion 3</p>
+                    </div>
+                    <a href="Krav lektion 3.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Lektionspass 27 oktober</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Lektionspass 27 oktober 2025</p>
+                    </div>
+                    <a href="Lektionspass 27 oktober 2025.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Instuderingsfrågor</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">instuderingsfrågor 1 av 2 krav 2025</p>
+                    </div>
+                    <a href="instuderingsfrågor 1 av 2 krav 2025.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Gruppuppdrag 1</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Gruppuppdrag 1 ITHS</p>
+                    </div>
+                    <a href="Gruppuppdrag 1 ITHS.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Gruppuppdrag 2</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Gruppuppdrag 2 ITHS</p>
+                    </div>
+                    <a href="Gruppuppdrag 2 ITHS.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Gruppkontrakt</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Gruppkontrakt - Kravarbete och kommunikation med kravställare</p>
+                    </div>
+                    <a href="Gruppkontrakt ___Kravarbete och kommunikation med kravställare.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Mall teknisk förstudie</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Mall teknisk förstudie, struktur och innehåll</p>
+                    </div>
+                    <a href="Mall teknisk förstudie, struktur och innehåll.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Planning Poker</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Planning poker instruktion</p>
+                    </div>
+                    <a href="Planning poker instruktion.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Därför havererar IT-projekt</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Därför havererar it-projekt som Millennium och Skolplattformen</p>
+                    </div>
+                    <a href="Därför havererar it-projekt som Millennium och Skolplattformen.pdf" download class="download-btn">Ladda ner</a>
+                </div>
+
+                <div class="download-item">
+                    <div>
+                        <strong style="color: var(--primary);">📄 Your Brain at Work</strong>
+                        <p style="margin: 5px 0 0 0; color: var(--text-light); font-size: 0.9em;">Strategies for Overcoming Distraction, Regaining Focus, and Working Smarter All Day Long</p>
+                    </div>
+                    <a href="Your Brain at Work  Strategies for Overcoming Distraction, Regaining Focus, and Working Smarter All Day Long.pdf" download class="download-btn">Ladda ner</a>
                 </div>
             </div>
         </section>
